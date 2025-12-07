@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hamim — Portfolio</title>
+  <meta name="description" content="Hamim's portfolio — Student at DIU. Passionate about biology and programming." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#98a1b3; --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Arial; margin:0; background:linear-gradient(180deg,#071022 0%, #0b1220 100%); color:#e6eef6; -webkit-font-smoothing:antialiased;}
+    .container{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .avatar{width:96px;height:96px;border-radius:18px;background:linear-gradient(135deg,#2a9df4,#6ee7b7);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;color:#022;box-shadow:0 6px 24px rgba(0,0,0,0.6)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin:6px 0 0}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:var(--glass);padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    .bio{line-height:1.6;color:#d7e7f5}
+    .edu{margin-top:8px;color:var(--muted)}
+
+    .projects{display:flex;flex-direction:column;gap:12px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .project h3{margin:0 0 6px;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    .side .card + .card{margin-top:16px}
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+    a.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#4fc3f7);color:#042; font-weight:600;text-decoration:none}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small interactive bits */
+    .toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 10px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* badges */
+    .tag{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">H</div>
+      <div>
+        <h1>Hamim</h1>
+        <p class="lead">Student at <strong>DIU</strong> — passionate about <strong>Biology</strong> and <strong>Programming</strong>.</p>
+        <div style="margin-top:8px">
+          <span class="tag">Biology</span>
+          <span class="tag">Programming</span>
+          <span class="tag">Web Dev</span>
+          <span class="tag">Research</span>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button class="toggle" onclick="toggleTheme()">Toggle theme</button>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div class="card">
+          <div class="section-title">
+            <h2 style="margin:0;font-size:18px">About</h2>
+            <span style="color:var(--muted)">Student • Learner</span>
+          </div>
+          <div class="bio">
+            Hi — I am <strong>Hamim</strong>. I study at <strong>DIU</strong> and I love exploring the living world through biology while building useful things with code. I enjoy mixing scientific research with programming — for example writing small simulations, visualizations, and data analysis tools.
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><strong>Skills</strong><span style="color:var(--muted);font-size:13px">level: learning → growing</span></div>
+            <div class="skills">
+              <span class="skill">Cell Biology</span>
+              <span class="skill">Microbiology</span>
+              <span class="skill">Python</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">HTML & CSS</span>
+              <span class="skill">Data Analysis</span>
+              <span class="skill">Git</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><strong>Education</strong><span></span></div>
+            <div class="edu">
+              Daffodil International University (DIU) — Current student. <br />Major: (put your major here) — expected graduation: (year)
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title"><h2 style="margin:0;font-size:18px">Projects</h2><span style="color:var(--muted);font-size:13px">small & practical</span></div>
+          <div class="projects">
+            <div class="project">
+              <h3>Biology Notes App</h3>
+              <p>A simple web app to organize lab notes and diagrams. Built with HTML, CSS and JavaScript.</p>
+            </div>
+            <div class="project">
+              <h3>DNA Sequence Visualizer</h3>
+              <p>Python script that reads FASTA files and generates simple visualizations and GC-content reports.</p>
+            </div>
+            <div class="project">
+              <h3>Portfolio Website</h3>
+              <p>This page — a single-file responsive portfolio you can edit and host anywhere.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h3 style="margin-top:0">Contact</h3>
+          <div class="contact-list">
+            <div><strong>Email:</strong> <a href="mailto:hamim@example.com">hamim@example.com</a></div>
+            <div><strong>Location:</strong> Dhaka, Bangladesh</div>
+            <div><strong>LinkedIn / GitHub:</strong> add your links</div>
+            <a class="btn" id="contact" href="mailto:hamim@example.com">Email Hamim</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Quick Info</h3>
+          <p style="color:var(--muted);margin:0 0 8px">Languages & tools</p>
+          <div class="skills">
+            <span class="skill">Python</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">HTML/CSS</span>
+            <span class="skill">Git</span>
+            <span class="skill">Jupyter</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Goals</h3>
+          <ul style="margin:6px 0 0;color:var(--muted);line-height:1.6">
+            <li>Learn computational biology basics</li>
+            <li>Build research AND web tools</li>
+            <li>Contribute to open-source projects</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built with ❤️ — Edit this file to add your real projects, links, and a photo. 
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme(){
+      const root = document.documentElement;
+      if(root.style.getPropertyValue('--bg') === '#0f1724'){
+        // switch to light-ish theme
+        root.style.setProperty('--bg','#f6f8fb');
+        root.style.setProperty('--card','#ffffff');
+        root.style.setProperty('--muted','#4b5563');
+        root.style.setProperty('--accent','#7dd3fc');
+        document.body.style.background = 'linear-gradient(180deg,#f6f8fb 0%, #e8eef8 100%)';
+        document.body.style.color = '#041226';
+      } else {
+        // back to dark
+        root.style.setProperty('--bg','#0f1724');
+        root.style.setProperty('--card','#0b1220');
+        root.style.setProperty('--muted','#98a1b3');
+        root.style.setProperty('--accent','#6ee7b7');
+        document.body.style.background = 'linear-gradient(180deg,#071022 0%, #0b1220 100%)';
+        document.body.style.color = '#e6eef6';
+      }
+    }
+
+    // small helper: replace placeholders if user wants to quickly set info
+    (function fillPlaceholders(){
+      // you can programmatically change text if needed
+    })();
+  </script>
+</body>
+</html>
